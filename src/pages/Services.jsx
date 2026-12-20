@@ -78,9 +78,9 @@ export default function Services() {
                     <>
                       <h6 className="h6 text-muted mb-2">Key Benefits</h6>
                       <ul className="list-unstyled small text-muted mb-3">
-                        {svc.benefits.slice(0, 4).map((b, i) => (
+                        {Array.isArray(svc.benefits) ? svc.benefits.slice(0, 4).map((b, i) => (
                           <li key={i} className="mb-1">✓ {b}</li>
-                        ))}
+                        )) : []}
                       </ul>
                     </>
                   )}

@@ -51,11 +51,11 @@ export default function Home() {
           contentApi.getTestimonials().catch(() => []),
           contentApi.getBlog().catch(() => []),
         ]);
-        setSettings(s || {});
-        setServices(svc || []);
-        setCaseStudies(cs || []);
-        setTestimonials(t || []);
-        setBlog(b || []);
+        setSettings(s && typeof s === "object" && !Array.isArray(s) ? s : {});
+        setServices(Array.isArray(svc) ? svc : []);
+        setCaseStudies(Array.isArray(cs) ? cs : []);
+        setTestimonials(Array.isArray(t) ? t : []);
+        setBlog(Array.isArray(b) ? b : []);
       } catch (err) {
         setError("Failed to load some content.");
       } finally {
